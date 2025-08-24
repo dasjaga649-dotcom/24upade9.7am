@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { marked } from 'marked';
 import './App.css';
 import './search-animations.css';
+import './unified-search.css';
 
 // Configure marked for better HTML and markdown handling
 marked.setOptions({
@@ -160,6 +161,8 @@ function App() {
   const [scrollTriggered, setScrollTriggered] = useState(false);
   const [activeNavItem, setActiveNavItem] = useState('Home');
   const [showChatContent, setShowChatContent] = useState(false);
+  const [chatSearchEntering, setChatSearchEntering] = useState(false);
+  const [searchBarPosition, setSearchBarPosition] = useState<'center' | 'bottom'>('center');
 
   // Auto-scroll to bottom when new messages are added
   useEffect(() => {
@@ -578,18 +581,22 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
     console.log('Sending message:', messageText);
 
-    // Start the scatter animation transition
+    // Start the unified search bar transition animation
     setIsTransitioning(true);
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // Wait for scatter animations to complete before showing chat content
+    // Move search bar to bottom position and show chat page
     setTimeout(() => {
+      setSearchBarPosition('bottom');
       setShowChatContent(true);
       setCurrentPage('chat');
-      setIsSearching(true);
-      setIsTransitioning(false);
-    }, 900); // Reduced duration: search bar (600ms + 200ms delay) + buffer for faster animations
+
+      setTimeout(() => {
+        setIsTransitioning(false);
+        setIsSearching(true);
+      }, 800);
+    }, 300); // Coordinated timing for smooth space transitions (1100ms total)
 
     const userMessage: Message = {
       id: Date.now(),
@@ -701,6 +708,87 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     sendMessage(card.description);
   };
 
+
+  // Unified Search Bar Component
+  const UnifiedSearchBar = () => (
+    <div className={`unified-search-container ${searchBarPosition === 'center' ? 'search-center' : 'search-bottom'} ${isTransitioning ? 'search-moving' : ''}`}>
+      <form onSubmit={handleFormSubmit} className="unified-search-form">
+        <div className="search-input-wrapper">
+          <input
+            type="text"
+            placeholder="🎤 Ask me anything..."
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            className="unified-search-input"
+            disabled={isLoading}
+          />
+
+          {/* Three Dots Menu (only show when in bottom position) */}
+          {searchBarPosition === 'bottom' && (
+            <div ref={menuRef}>
+              <button
+                type="button"
+                onClick={() => setShowMenu(!showMenu)}
+                className="chat-menu-button-inside"
+              >
+                <div className="three-dots-vertical">
+                  <div className="dot"></div>
+                  <div className="dot"></div>
+                  <div className="dot"></div>
+                </div>
+              </button>
+
+              {showMenu && (
+                <div className="chat-menu-dropdown">
+                  <button
+                    onClick={newChat}
+                    className="menu-item"
+                  >
+                    <div className="menu-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                      </svg>
+                    </div>
+                    <span>New Chat</span>
+                  </button>
+                  <button
+                    onClick={clearChat}
+                    className="menu-item"
+                  >
+                    <div className="menu-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                      </svg>
+                    </div>
+                    <span>Clear Chat</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="search-send-button"
+            disabled={!inputValue.trim() || isTransitioning}
+          >
+            {isLoading ? (
+              <div className="searching-animation">
+                <div className="dot"></div>
+                <div className="dot"></div>
+                <div className="dot"></div>
+              </div>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 713.27 20.876L5.999 12zm0 0h7.5" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sendMessage();
@@ -728,6 +816,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(false);
     setIsSearching(false);
     setIsTransitioning(false);
+    setChatSearchEntering(false);
+    setSearchBarPosition('center');
   };
 
   const handleNavClick = (navItem: string) => {
@@ -740,6 +830,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setScrollTriggered(false);
     setIsTransitioning(false);
     setIsSearching(false);
+    setChatSearchEntering(false);
+    setSearchBarPosition('center');
   };
 
   if (currentPage === 'client') {
@@ -812,8 +904,11 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
             </p>
           </div>
 
-          {/* Search Bar */}
-          <div className={`client-search-container ${isTransitioning ? 'search-moving' : ''}`}>
+          {/* Unified Search Bar */}
+          <UnifiedSearchBar />
+
+          {/* Hidden original for now */}
+          <div className="hidden">
             <form onSubmit={handleFormSubmit} className="client-search-form">
               <div className="search-input-wrapper">
                 <input
@@ -862,7 +957,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
   // Chat Page
   return (
-    <div className={`bg-white body ${showChatContent ? 'fade-in' : ''} ${searchInitiated && !scrollTriggered ? 'page-transition-enter-active' : ''} ${scrollTriggered ? 'page-transition-instant' : ''} ${isSearching ? 'chat-searching' : ''}`} id='body'>
+    <div className={`bg-white body ${showChatContent ? 'fade-in' : ''} ${searchInitiated && !scrollTriggered ? 'page-transition-enter-active' : ''} ${scrollTriggered ? 'page-transition-instant' : ''} ${isSearching ? 'chat-searching' : ''} ${chatSearchEntering ? 'chat-page-entering' : ''}`} id='body'>
       {/* Header - Same as client page */}
       <header className="client-header">
         <div className="header-content">
@@ -936,7 +1031,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
       {/* Chat Input Form with Menu */}
       <div className="sticky bottom-0 bg-white py-4 z-20 border-t border-gray-200 shadow-lg">
-        <div className="chat-search-container">
+        <div className={`chat-search-container ${chatSearchEntering ? 'chat-search-entering' : ''}`}>
           <form id="chat-form" className="chat-search-form" onSubmit={handleFormSubmit}>
             <div className="chat-input-wrapper" ref={menuRef}>
               <input

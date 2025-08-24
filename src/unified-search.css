@@ -1,0 +1,289 @@
+/* Unified Search Bar Styles with Smooth Animation */
+
+.unified-search-container {
+  position: fixed;
+  left: 50%;
+  z-index: 50;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, top, width, padding, background, border, box-shadow;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Center position (initial state) */
+.unified-search-container.search-center {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-width: 600px;
+  min-width: 400px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Bottom position (chat state) */
+.unified-search-container.search-bottom {
+  top: auto;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: 50%;
+  max-width: 800px;
+  min-width: 400px;
+  background: white;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth transition animation for moving search bar */
+.unified-search-container.search-moving {
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Form container - ensures proper layout */
+.unified-search-form {
+  width: 100%;
+  position: relative;
+  display: block;
+}
+
+/* Input wrapper - contains all positioned elements */
+.unified-search-container .search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* Ensure children are contained properly */
+  overflow: visible;
+  /* Enable hardware acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Main search input */
+.unified-search-input {
+  width: 100%;
+  padding: 0.875rem 4rem 0.875rem 1.25rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 2rem;
+  background: white;
+  font-size: 0.875rem;
+  color: #1f2937;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  outline: none;
+  will-change: border-color, background-color;
+  /* Ensure input doesn't break layout */
+  min-height: 3.5rem;
+  box-sizing: border-box;
+}
+
+.unified-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.unified-search-input::placeholder {
+  color: #9ca3af;
+  transition: color 0.3s ease;
+}
+
+.unified-search-input.searching {
+  background: #f9fafb;
+  cursor: not-allowed;
+}
+
+/* Ensure absolutely positioned buttons stay contained */
+.unified-search-container .search-send-button {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #2563eb;
+  color: white;
+  border: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, background-color;
+  /* Ensure it stays in bounds */
+  z-index: 10;
+}
+
+.unified-search-container .search-send-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.unified-search-container .search-send-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: translateY(-50%);
+}
+
+.unified-search-container .search-send-button.searching {
+  background: #6b7280;
+}
+
+/* Menu button positioning */
+.unified-search-container .chat-menu-button-inside {
+  position: absolute;
+  right: 2.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  outline: none;
+  transition: all 0.3s ease;
+  will-change: transform, color;
+  /* Ensure it stays in bounds */
+  z-index: 9;
+}
+
+.unified-search-container .chat-menu-button-inside:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+.unified-search-container .chat-menu-button-inside:hover {
+  color: #374151;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Menu dropdown positioning */
+.unified-search-container .chat-menu-dropdown {
+  position: absolute;
+  bottom: 100%;
+  right: 2rem;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12), 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  min-width: 150px;
+  backdrop-filter: blur(20px);
+  z-index: 100;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+/* Animation keyframes for smooth transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth loading animation dots */
+.unified-search-container .searching-animation {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.unified-search-container .searching-animation .dot {
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: searchingDots 1.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.unified-search-container .searching-animation .dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.unified-search-container .searching-animation .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.unified-search-container .searching-animation .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes searchingDots {
+  0%, 60%, 100% {
+    transform: translateZ(0) scale(0.7);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive design with smooth transitions */
+@media (max-width: 1024px) {
+  .unified-search-container.search-center {
+    width: 70%;
+    min-width: 350px;
+  }
+  
+  .unified-search-container.search-bottom {
+    width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  .unified-search-container.search-center {
+    width: 90%;
+    min-width: 280px;
+  }
+  
+  .unified-search-container.search-bottom {
+    width: 90%;
+    min-width: 280px;
+  }
+  
+  .unified-search-input {
+    padding: 0.75rem 3.75rem 0.75rem 1rem;
+  }
+  
+  .unified-search-container .chat-menu-button-inside {
+    right: 2.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .unified-search-container.search-center {
+    width: 95%;
+    min-width: 250px;
+  }
+  
+  .unified-search-container.search-bottom {
+    width: 95%;
+    min-width: 250px;
+  }
+}
+
+/* Prevent any layout shifts during animation */
+.unified-search-container * {
+  box-sizing: border-box;
+}
+
+/* Smooth focus transitions */
+.unified-search-container *:focus {
+  transition: all 0.3s ease;
+}

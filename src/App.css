@@ -409,18 +409,19 @@
           overflow: hidden;
         }
 
-        /* Animate pulse for loading indicators */
+        /* Optimized pulse for loading indicators */
         @keyframes pulse {
           0%, 100% {
             opacity: 1;
           }
           50% {
-            opacity: .5;
+            opacity: 0.6;
           }
         }
 
         .animate-pulse {
-          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          animation: pulse 1.5s ease-in-out infinite;
+          will-change: opacity;
         }
 
         /* Enhanced table styles for structured data tables */
@@ -767,8 +768,9 @@
           background: white;
           font-size: 0.875rem;
           color: #1f2937;
-          transition: all 0.3s ease-in-out;
+          transition: border-color 0.2s ease;
           outline: none;
+          will-change: border-color;
         }
 
         .client-search-input:focus {
@@ -829,24 +831,29 @@
           height: 3px;
           background: white;
           border-radius: 50%;
-          /* No animation */
+          animation: searchingDots 1.2s ease-in-out infinite;
+          will-change: transform, opacity;
         }
 
         .searching-animation .dot:nth-child(1) {
-          animation-delay: -0.32s;
+          animation-delay: 0s;
         }
 
         .searching-animation .dot:nth-child(2) {
-          animation-delay: -0.16s;
+          animation-delay: 0.2s;
+        }
+
+        .searching-animation .dot:nth-child(3) {
+          animation-delay: 0.4s;
         }
 
         @keyframes searchingDots {
-          0%, 80%, 100% {
-            transform: scale(0);
-            opacity: 0.5;
+          0%, 60%, 100% {
+            transform: translateZ(0) scale(0.7);
+            opacity: 0.4;
           }
-          40% {
-            transform: scale(1);
+          30% {
+            transform: translateZ(0) scale(1);
             opacity: 1;
           }
         }
@@ -880,8 +887,9 @@
           background: white;
           font-size: 0.875rem;
           color: #1f2937;
-          transition: all 0.3s ease-in-out;
+          transition: border-color 0.2s ease;
           outline: none;
+          will-change: border-color;
         }
 
         .chat-search-input:focus {
@@ -1280,20 +1288,22 @@
         /* Import search transition animations */
         @import url('./search-animations.css');
 
-        /* Enhanced Typewriter Effect Styles */
+        /* Optimized Typewriter Effect Styles */
         .typewriter-content {
           position: relative;
           overflow-wrap: break-word;
           word-wrap: break-word;
+          will-change: auto;
         }
 
         .typewriter-content::after {
           content: '|';
           color: #4f46e5;
-          animation: typewriter-blink 1s infinite;
+          animation: typewriter-blink 0.8s ease-in-out infinite;
           font-weight: bold;
           display: inline-block;
           margin-left: 1px;
+          will-change: opacity;
         }
 
         /* Visual feedback for clickable typewriter area */
@@ -1335,29 +1345,29 @@
           display: none;
         }
 
-        /* Smooth fade-in animation for images in typewriter content */
+        /* Optimized images in typewriter content */
         .typewriter-content img {
-          animation: imageStreamIn 0.5s ease-out forwards;
+          animation: imageStreamIn 0.3s ease-out forwards;
           opacity: 0;
-          transform: scale(0.95);
+          transform: translateZ(0);
           border-radius: 0.5rem;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-          transition: all 0.3s ease;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          transition: transform 0.2s ease;
+          will-change: transform, opacity;
         }
 
         .typewriter-content img:hover {
-          transform: scale(1.02);
-          box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+          transform: translateZ(0) scale(1.02);
         }
 
         @keyframes imageStreamIn {
           from {
             opacity: 0;
-            transform: scale(0.95) translateY(10px);
+            transform: translateZ(0) scale(0.98);
           }
           to {
             opacity: 1;
-            transform: scale(1) translateY(0);
+            transform: translateZ(0) scale(1);
           }
         }
 
@@ -1373,20 +1383,21 @@
           box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
         }
 
-        /* Enhanced fade-in animation for additional content */
+        /* Optimized fade-in animation for additional content */
         .additional-content {
-          animation: fadeInUp 0.4s ease-out forwards;
+          animation: fadeInUp 0.2s ease-out forwards;
           opacity: 0;
+          will-change: transform, opacity;
         }
 
         @keyframes fadeInUp {
           from {
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateZ(0) translateY(5px);
           }
           to {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateZ(0) translateY(0);
           }
         }
 
@@ -1496,6 +1507,36 @@
         /* Prevent layout shifts in table rows */
         .typewriter-content tr {
           display: table-row !important;
+        }
+
+        /* Global performance optimizations */
+        * {
+          box-sizing: border-box;
+        }
+
+        /* Enable hardware acceleration for smooth animations */
+        .question-card-horizontal,
+        .welcome-title,
+        .welcome-subtitle,
+        .client-search-container,
+        .chat-search-input,
+        .client-search-input,
+        .search-send-button,
+        .chat-send-button {
+          transform: translateZ(0);
+          backface-visibility: hidden;
+        }
+
+        /* Prevent layout shifts during animations */
+        .client-page,
+        .body {
+          contain: layout style paint;
+        }
+
+        /* Optimize scrolling performance */
+        .chat-history-container,
+        .question-cards-scroll {
+          contain: layout;
         }
 
         .typewriter-content thead {

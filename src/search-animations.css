@@ -1,20 +1,52 @@
-/* Modern Scatter Animations for Search Transition */
+/* Optimized Scatter Animations for Search Transition */
 
 /* Client page transition states */
 .client-page {
   position: relative;
   overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .client-page.transitioning {
   pointer-events: none;
-  /* Ensure animations start immediately */
-  animation-play-state: running;
 }
 
-/* Force hardware acceleration for smooth animations */
-.client-page.transitioning * {
+/* Smooth main content transitions */
+.client-main {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.client-page.transitioning .client-main {
+  /* Gradually reduce content height to prevent jumps */
+  animation: mainContentSmoothExit 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes mainContentSmoothExit {
+  0% {
+    opacity: 1;
+    transform: translateZ(0) translateY(0);
+  }
+  60% {
+    opacity: 0.4;
+    transform: translateZ(0) translateY(20px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(0) translateY(50px);
+  }
+}
+
+/* Optimize all animated elements for performance */
+.client-page.transitioning *,
+.welcome-title,
+.welcome-subtitle,
+.question-card-horizontal,
+.client-search-container {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 /* Welcome Section Scatter Animations */
@@ -22,273 +54,252 @@
   position: relative;
 }
 
-/* Title scatter animation - flies up and to the left */
+/* Smooth coordinated title animation */
 .welcome-title {
-  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .client-page.transitioning .welcome-title {
-  transition: none; /* Disable transition during animation */
-  animation: titleScatterOut 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: titleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-@keyframes titleScatterOut {
+@keyframes titleSmoothFadeOut {
   0% {
     opacity: 1;
-    transform: translateY(0) translateX(0) scale(1) rotate(0deg);
-  }
-  30% {
-    opacity: 0.8;
-    transform: translateY(-20px) translateX(-30px) scale(1.05) rotate(-2deg);
+    transform: translateZ(0) translateY(0) scale(1);
   }
   70% {
     opacity: 0.3;
-    transform: translateY(-60px) translateX(-80px) scale(0.9) rotate(-5deg);
+    transform: translateZ(0) translateY(-20px) scale(0.97);
   }
   100% {
     opacity: 0;
-    transform: translateY(-120px) translateX(-150px) scale(0.7) rotate(-8deg);
-    visibility: hidden;
+    transform: translateZ(0) translateY(-40px) scale(0.94);
   }
 }
 
-/* Subtitle scatter animation - flies up and to the right */
+/* Smooth coordinated subtitle animation */
 .welcome-subtitle {
-  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .client-page.transitioning .welcome-subtitle {
-  transition: none; /* Disable transition during animation */
-  animation: subtitleScatterOut 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards;
+  animation: subtitleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
 }
 
-@keyframes subtitleScatterOut {
+@keyframes subtitleSmoothFadeOut {
   0% {
     opacity: 1;
-    transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+    transform: translateZ(0) translateY(0) scale(1);
   }
-  25% {
-    opacity: 0.9;
-    transform: translateY(-15px) translateX(25px) scale(1.02) rotate(1deg);
-  }
-  60% {
-    opacity: 0.4;
-    transform: translateY(-45px) translateX(70px) scale(0.95) rotate(3deg);
+  70% {
+    opacity: 0.3;
+    transform: translateZ(0) translateY(-15px) scale(0.98);
   }
   100% {
     opacity: 0;
-    transform: translateY(-100px) translateX(120px) scale(0.8) rotate(6deg);
-    visibility: hidden;
+    transform: translateZ(0) translateY(-30px) scale(0.96);
   }
 }
 
-/* Search Bar Slide Down and Disappear */
+/* ChatGPT-like search bar slide down animation */
 .client-search-container {
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
   z-index: 10;
+  position: relative;
 }
 
 .client-page.transitioning .client-search-container {
-  transition: none; /* Disable transition during animation */
-  animation: searchBarSlideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+  animation: searchBarSlideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes searchBarSlideDown {
   0% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateZ(0) translateY(0) scale(1);
   }
   20% {
     opacity: 0.9;
-    transform: translateY(40px) scale(0.98);
+    transform: translateZ(0) translateY(30px) scale(0.99);
   }
   50% {
     opacity: 0.6;
-    transform: translateY(120px) scale(0.94);
+    transform: translateZ(0) translateY(100px) scale(0.96);
   }
   80% {
     opacity: 0.2;
-    transform: translateY(250px) scale(0.9);
+    transform: translateZ(0) translateY(200px) scale(0.92);
   }
   100% {
     opacity: 0;
-    transform: translateY(400px) scale(0.85);
-    visibility: hidden;
+    transform: translateZ(0) translateY(350px) scale(0.88);
   }
 }
 
-/* Question Cards Container Scatter */
+/* Smooth cards container animation with space management */
 .question-cards-container {
   position: relative;
   overflow: visible;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Set initial height to maintain space */
+  min-height: auto;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
 }
 
 .client-page.transitioning .question-cards-container {
-  animation: cardsContainerFade 1.2s ease-out 0.1s forwards;
+  animation: cardsContainerSmoothExit 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
 }
 
-@keyframes cardsContainerFade {
+@keyframes cardsContainerSmoothExit {
   0% {
     opacity: 1;
+    transform: translateZ(0) translateY(0);
+    max-height: 200px;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateZ(0) translateY(20px);
+    max-height: 150px;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  70% {
+    opacity: 0.2;
+    transform: translateZ(0) translateY(40px);
+    max-height: 50px;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
   }
   100% {
     opacity: 0;
-    visibility: hidden;
+    transform: translateZ(0) translateY(60px);
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: hidden;
   }
 }
 
-/* Individual Question Card Scatter Animations */
+/* Smooth coordinated card animations */
 .question-card-horizontal {
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s ease-out;
   position: relative;
   z-index: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
-/* Odd cards scatter to the left */
-.client-page.transitioning .question-card-horizontal:nth-child(odd) {
-  transition: none; /* Disable transition during animation */
-  animation: scatterLeft 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+/* Cards fade out smoothly coordinated with container */
+.client-page.transitioning .question-card-horizontal {
+  animation: cardSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Even cards scatter to the right */
-.client-page.transitioning .question-card-horizontal:nth-child(even) {
-  transition: none; /* Disable transition during animation */
-  animation: scatterRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-/* Stagger delays for each card - reduced for faster start */
+/* Staggered timing for natural wave effect */
 .client-page.transitioning .question-card-horizontal:nth-child(1) {
-  animation-delay: 0.05s;
+  animation-delay: 0.1s;
 }
 
 .client-page.transitioning .question-card-horizontal:nth-child(2) {
-  animation-delay: 0.08s;
+  animation-delay: 0.15s;
 }
 
 .client-page.transitioning .question-card-horizontal:nth-child(3) {
-  animation-delay: 0.11s;
-}
-
-.client-page.transitioning .question-card-horizontal:nth-child(4) {
-  animation-delay: 0.14s;
-}
-
-.client-page.transitioning .question-card-horizontal:nth-child(5) {
-  animation-delay: 0.17s;
-}
-
-.client-page.transitioning .question-card-horizontal:nth-child(6) {
   animation-delay: 0.2s;
 }
 
+.client-page.transitioning .question-card-horizontal:nth-child(4) {
+  animation-delay: 0.25s;
+}
+
+.client-page.transitioning .question-card-horizontal:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+.client-page.transitioning .question-card-horizontal:nth-child(6) {
+  animation-delay: 0.35s;
+}
+
 .client-page.transitioning .question-card-horizontal:nth-child(7) {
-  animation-delay: 0.23s;
+  animation-delay: 0.4s;
 }
 
 .client-page.transitioning .question-card-horizontal:nth-child(8) {
-  animation-delay: 0.26s;
+  animation-delay: 0.45s;
 }
 
-/* Left scatter animation */
-@keyframes scatterLeft {
+/* Smooth card fade animation coordinated with space reduction */
+@keyframes cardSmoothFadeOut {
   0% {
     opacity: 1;
-    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
-  }
-  20% {
-    opacity: 0.9;
-    transform: translateX(-30px) translateY(-10px) scale(1.05) rotate(-2deg);
+    transform: translateZ(0) translateY(0) scale(1);
   }
   50% {
-    opacity: 0.6;
-    transform: translateX(-80px) translateY(-25px) scale(0.95) rotate(-5deg);
-  }
-  80% {
-    opacity: 0.2;
-    transform: translateX(-150px) translateY(-40px) scale(0.8) rotate(-8deg);
+    opacity: 0.5;
+    transform: translateZ(0) translateY(10px) scale(0.95);
   }
   100% {
     opacity: 0;
-    transform: translateX(-250px) translateY(-60px) scale(0.6) rotate(-12deg);
-    visibility: hidden;
+    transform: translateZ(0) translateY(30px) scale(0.9);
   }
 }
 
-/* Right scatter animation */
-@keyframes scatterRight {
-  0% {
-    opacity: 1;
-    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
-  }
-  20% {
-    opacity: 0.9;
-    transform: translateX(30px) translateY(-10px) scale(1.05) rotate(2deg);
-  }
-  50% {
-    opacity: 0.6;
-    transform: translateX(80px) translateY(-25px) scale(0.95) rotate(5deg);
-  }
-  80% {
-    opacity: 0.2;
-    transform: translateX(150px) translateY(-40px) scale(0.8) rotate(8deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(250px) translateY(-60px) scale(0.6) rotate(12deg);
-    visibility: hidden;
-  }
-}
-
-/* Chat Page Smooth Entrance */
+/* Optimized chat page entrance */
 .client-page.fade-out {
-  transition: opacity 0.6s ease-out;
+  transition: opacity 0.3s ease-out;
   opacity: 0;
 }
 
 .body.fade-in {
-  animation: chatPageFadeIn 0.8s ease-out forwards;
+  animation: chatPageFadeIn 0.4s ease-out forwards;
   opacity: 0;
 }
 
 @keyframes chatPageFadeIn {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateZ(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateZ(0);
   }
 }
 
-/* Enhanced transition states */
+/* Simplified transition states */
 .page-transition-enter-active {
-  animation: chatPageSlideIn 0.6s ease-out forwards;
+  animation: chatPageSlideIn 0.3s ease-out forwards;
 }
 
 .page-transition-instant {
-  animation: chatPageInstantIn 0.3s ease-out forwards;
+  animation: chatPageInstantIn 0.2s ease-out forwards;
 }
 
 @keyframes chatPageSlideIn {
   0% {
     opacity: 0;
-    transform: translateY(30px) scale(0.98);
+    transform: translateZ(0) translateY(10px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateZ(0) translateY(0);
   }
 }
 
 @keyframes chatPageInstantIn {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateZ(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateZ(0);
   }
 }
 
@@ -297,109 +308,93 @@
   pointer-events: none;
 }
 
-/* Smooth backdrop transition for overall page */
-.client-page.transitioning::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.8);
-  z-index: 5;
-  animation: backdropFadeIn 0.8s ease-out forwards;
+/* Remove heavy backdrop effect for better performance */
+.client-page.transitioning {
+  background: rgba(255, 255, 255, 0.95);
 }
 
-@keyframes backdropFadeIn {
+/* Mobile optimizations - same fast animations */
+@media (max-width: 768px) {
+  .client-page.transitioning .welcome-title,
+  .client-page.transitioning .welcome-subtitle,
+  .client-page.transitioning .question-card-horizontal,
+  .client-page.transitioning .client-search-container {
+    animation-duration: 0.25s;
+  }
+}
+
+/* Chat search bar entrance animation */
+.chat-search-container {
+  position: relative;
+}
+
+.chat-search-entering {
+  animation: chatSearchSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+  transform: translateZ(0) translateY(60px);
+}
+
+@keyframes chatSearchSlideUp {
   0% {
     opacity: 0;
+    transform: translateZ(0) translateY(40px) scale(0.96);
+  }
+  30% {
+    opacity: 0.6;
+    transform: translateZ(0) translateY(15px) scale(0.98);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateZ(0) translateY(3px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) translateY(0) scale(1);
+  }
+}
+
+/* Chat page smooth entrance with search bar animation */
+.body.chat-page-entering {
+  animation: chatPageWithSearchEnter 0.6s ease-out forwards;
+}
+
+@keyframes chatPageWithSearchEnter {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
   }
   100% {
     opacity: 1;
   }
 }
 
-/* Ensure scatter elements maintain their position context */
-.client-page.transitioning .welcome-section,
-.client-page.transitioning .question-cards-container,
-.client-page.transitioning .client-search-container {
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  will-change: transform, opacity; /* Optimize for animations */
-}
-
-/* Ensure individual animated elements are optimized */
-.client-page.transitioning .welcome-title,
-.client-page.transitioning .welcome-subtitle,
-.client-page.transitioning .question-card-horizontal {
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-/* Mobile responsive adjustments for scatter animations */
-@media (max-width: 768px) {
-  @keyframes titleScatterOut {
-    0% {
-      opacity: 1;
-      transform: translateY(0) translateX(0) scale(1) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-80px) translateX(-100px) scale(0.8) rotate(-6deg);
-      visibility: hidden;
-    }
-  }
-
-  @keyframes subtitleScatterOut {
-    0% {
-      opacity: 1;
-      transform: translateY(0) translateX(0) scale(1) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-70px) translateX(80px) scale(0.85) rotate(4deg);
-      visibility: hidden;
-    }
-  }
-
-  @keyframes scatterLeft {
-    0% {
-      opacity: 1;
-      transform: translateX(0) translateY(0) scale(1) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(-180px) translateY(-40px) scale(0.7) rotate(-8deg);
-      visibility: hidden;
-    }
-  }
-
-  @keyframes scatterRight {
-    0% {
-      opacity: 1;
-      transform: translateX(0) translateY(0) scale(1) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(180px) translateY(-40px) scale(0.7) rotate(8deg);
-      visibility: hidden;
-    }
-  }
-}
-
-/* Reduce motion for users who prefer it */
+/* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .client-page.transitioning .welcome-title,
   .client-page.transitioning .welcome-subtitle,
   .client-page.transitioning .question-card-horizontal,
   .client-page.transitioning .client-search-container {
-    animation: simpleFadeOut 0.5s ease-out forwards;
+    animation: simpleFadeOut 0.2s ease-out forwards;
+  }
+
+  .chat-search-entering {
+    animation: simpleFadeIn 0.3s ease-out forwards;
   }
 
   @keyframes simpleFadeOut {
     to {
       opacity: 0;
-      visibility: hidden;
+    }
+  }
+
+  @keyframes simpleFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 }
