@@ -566,7 +566,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       category: 'Technology'
     },
     {
-      icon: '�����',
+      icon: '����',
       title: 'Contact',
       description: 'Give me your contact details.',
       category: 'Contact'
@@ -750,6 +750,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setScrollTriggered(false);
     setIsTransitioning(false);
     setIsSearching(false);
+    setChatSearchEntering(false);
   };
 
   if (currentPage === 'client') {
