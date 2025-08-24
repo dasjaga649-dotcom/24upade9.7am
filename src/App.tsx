@@ -160,6 +160,7 @@ function App() {
   const [scrollTriggered, setScrollTriggered] = useState(false);
   const [activeNavItem, setActiveNavItem] = useState('Home');
   const [showChatContent, setShowChatContent] = useState(false);
+  const [chatSearchEntering, setChatSearchEntering] = useState(false);
 
   // Auto-scroll to bottom when new messages are added
   useEffect(() => {
