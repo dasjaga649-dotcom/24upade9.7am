@@ -163,6 +163,7 @@ function App() {
   const [showChatContent, setShowChatContent] = useState(false);
   const [chatSearchEntering, setChatSearchEntering] = useState(false);
   const [searchBarPosition, setSearchBarPosition] = useState<'center' | 'bottom'>('center');
+  const [searchBarPosition, setSearchBarPosition] = useState<'center' | 'bottom'>('center');
 
   // Auto-scroll to bottom when new messages are added
   useEffect(() => {
