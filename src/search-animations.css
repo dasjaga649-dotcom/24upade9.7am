@@ -4,10 +4,38 @@
 .client-page {
   position: relative;
   overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .client-page.transitioning {
   pointer-events: none;
+}
+
+/* Smooth main content transitions */
+.client-main {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.client-page.transitioning .client-main {
+  /* Gradually reduce content height to prevent jumps */
+  animation: mainContentSmoothExit 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes mainContentSmoothExit {
+  0% {
+    opacity: 1;
+    transform: translateZ(0) translateY(0);
+  }
+  60% {
+    opacity: 0.4;
+    transform: translateZ(0) translateY(20px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(0) translateY(50px);
+  }
 }
 
 /* Optimize all animated elements for performance */
