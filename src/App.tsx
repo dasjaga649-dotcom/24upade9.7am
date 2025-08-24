@@ -580,26 +580,22 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
     console.log('Sending message:', messageText);
 
-    // Start the ChatGPT-like transition animation
+    // Start the unified search bar transition animation
     setIsTransitioning(true);
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // Wait for search bar slide down animation, then show chat page
+    // Move search bar to bottom position and show chat page
     setTimeout(() => {
+      setSearchBarPosition('bottom');
       setShowChatContent(true);
       setCurrentPage('chat');
-      setIsTransitioning(false);
 
-      // Start chat search bar entrance animation
-      setChatSearchEntering(true);
-
-      // Remove entrance animation class after animation completes
       setTimeout(() => {
-        setChatSearchEntering(false);
+        setIsTransitioning(false);
         setIsSearching(true);
-      }, 500);
-    }, 600); // Wait for search bar slide down (600ms)
+      }, 400);
+    }, 100); // Quick transition to start moving search bar
 
     const userMessage: Message = {
       id: Date.now(),
