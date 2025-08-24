@@ -595,8 +595,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       setTimeout(() => {
         setIsTransitioning(false);
         setIsSearching(true);
-      }, 600);
-    }, 200); // Smooth transition timing to match CSS animation (800ms total)
+      }, 800);
+    }, 300); // Coordinated timing for smooth space transitions (1100ms total)
 
     const userMessage: Message = {
       id: Date.now(),
