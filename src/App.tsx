@@ -945,7 +945,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
       {/* Chat Input Form with Menu */}
       <div className="sticky bottom-0 bg-white py-4 z-20 border-t border-gray-200 shadow-lg">
-        <div className="chat-search-container">
+        <div className={`chat-search-container ${chatSearchEntering ? 'chat-search-entering' : ''}`}>
           <form id="chat-form" className="chat-search-form" onSubmit={handleFormSubmit}>
             <div className="chat-input-wrapper" ref={menuRef}>
               <input
