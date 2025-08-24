@@ -1509,6 +1509,36 @@
           display: table-row !important;
         }
 
+        /* Global performance optimizations */
+        * {
+          box-sizing: border-box;
+        }
+
+        /* Enable hardware acceleration for smooth animations */
+        .question-card-horizontal,
+        .welcome-title,
+        .welcome-subtitle,
+        .client-search-container,
+        .chat-search-input,
+        .client-search-input,
+        .search-send-button,
+        .chat-send-button {
+          transform: translateZ(0);
+          backface-visibility: hidden;
+        }
+
+        /* Prevent layout shifts during animations */
+        .client-page,
+        .body {
+          contain: layout style paint;
+        }
+
+        /* Optimize scrolling performance */
+        .chat-history-container,
+        .question-cards-scroll {
+          contain: layout;
+        }
+
         .typewriter-content thead {
           display: table-header-group !important;
         }
