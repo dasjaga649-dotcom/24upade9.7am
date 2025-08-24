@@ -829,6 +829,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setIsTransitioning(false);
     setIsSearching(false);
     setChatSearchEntering(false);
+    setSearchBarPosition('center');
   };
 
   if (currentPage === 'client') {
