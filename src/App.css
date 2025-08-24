@@ -1280,20 +1280,22 @@
         /* Import search transition animations */
         @import url('./search-animations.css');
 
-        /* Enhanced Typewriter Effect Styles */
+        /* Optimized Typewriter Effect Styles */
         .typewriter-content {
           position: relative;
           overflow-wrap: break-word;
           word-wrap: break-word;
+          will-change: auto;
         }
 
         .typewriter-content::after {
           content: '|';
           color: #4f46e5;
-          animation: typewriter-blink 1s infinite;
+          animation: typewriter-blink 0.8s ease-in-out infinite;
           font-weight: bold;
           display: inline-block;
           margin-left: 1px;
+          will-change: opacity;
         }
 
         /* Visual feedback for clickable typewriter area */
