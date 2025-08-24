@@ -265,11 +265,15 @@
 @keyframes chatSearchSlideUp {
   0% {
     opacity: 0;
-    transform: translateZ(0) translateY(60px) scale(0.95);
+    transform: translateZ(0) translateY(40px) scale(0.96);
   }
-  60% {
-    opacity: 0.8;
-    transform: translateZ(0) translateY(10px) scale(0.98);
+  30% {
+    opacity: 0.6;
+    transform: translateZ(0) translateY(15px) scale(0.98);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateZ(0) translateY(3px) scale(0.995);
   }
   100% {
     opacity: 1;
