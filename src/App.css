@@ -1375,20 +1375,21 @@
           box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
         }
 
-        /* Enhanced fade-in animation for additional content */
+        /* Optimized fade-in animation for additional content */
         .additional-content {
-          animation: fadeInUp 0.4s ease-out forwards;
+          animation: fadeInUp 0.2s ease-out forwards;
           opacity: 0;
+          will-change: transform, opacity;
         }
 
         @keyframes fadeInUp {
           from {
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateZ(0) translateY(5px);
           }
           to {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateZ(0) translateY(0);
           }
         }
 
