@@ -82,17 +82,21 @@
     opacity: 1;
     transform: translateZ(0) translateY(0) scale(1);
   }
-  30% {
-    opacity: 0.8;
-    transform: translateZ(0) translateY(50px) scale(0.98);
+  20% {
+    opacity: 0.9;
+    transform: translateZ(0) translateY(30px) scale(0.99);
   }
-  70% {
-    opacity: 0.4;
-    transform: translateZ(0) translateY(150px) scale(0.95);
+  50% {
+    opacity: 0.6;
+    transform: translateZ(0) translateY(100px) scale(0.96);
+  }
+  80% {
+    opacity: 0.2;
+    transform: translateZ(0) translateY(200px) scale(0.92);
   }
   100% {
     opacity: 0;
-    transform: translateZ(0) translateY(300px) scale(0.9);
+    transform: translateZ(0) translateY(350px) scale(0.88);
   }
 }
 
