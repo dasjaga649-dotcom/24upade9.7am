@@ -595,8 +595,8 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
       setTimeout(() => {
         setIsTransitioning(false);
         setIsSearching(true);
-      }, 400);
-    }, 100); // Quick transition to start moving search bar
+      }, 600);
+    }, 200); // Smooth transition timing to match CSS animation (800ms total)
 
     const userMessage: Message = {
       id: Date.now(),
