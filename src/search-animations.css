@@ -100,24 +100,50 @@
   }
 }
 
-/* Optimized cards container animation */
+/* Smooth cards container animation with space management */
 .question-cards-container {
   position: relative;
   overflow: visible;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Set initial height to maintain space */
+  min-height: auto;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
 }
 
 .client-page.transitioning .question-cards-container {
-  animation: cardsContainerFade 0.4s ease-out 0.1s forwards;
+  animation: cardsContainerSmoothExit 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
 }
 
-@keyframes cardsContainerFade {
+@keyframes cardsContainerSmoothExit {
   0% {
     opacity: 1;
-    transform: translateZ(0);
+    transform: translateZ(0) translateY(0);
+    max-height: 200px;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateZ(0) translateY(20px);
+    max-height: 150px;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  70% {
+    opacity: 0.2;
+    transform: translateZ(0) translateY(40px);
+    max-height: 50px;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
   }
   100% {
     opacity: 0;
-    transform: translateZ(0);
+    transform: translateZ(0) translateY(60px);
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: hidden;
   }
 }
 
