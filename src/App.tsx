@@ -873,7 +873,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
 
   // Chat Page
   return (
-    <div className={`bg-white body ${showChatContent ? 'fade-in' : ''} ${searchInitiated && !scrollTriggered ? 'page-transition-enter-active' : ''} ${scrollTriggered ? 'page-transition-instant' : ''} ${isSearching ? 'chat-searching' : ''}`} id='body'>
+    <div className={`bg-white body ${showChatContent ? 'fade-in' : ''} ${searchInitiated && !scrollTriggered ? 'page-transition-enter-active' : ''} ${scrollTriggered ? 'page-transition-instant' : ''} ${isSearching ? 'chat-searching' : ''} ${chatSearchEntering ? 'chat-page-entering' : ''}`} id='body'>
       {/* Header - Same as client page */}
       <header className="client-header">
         <div className="header-content">
