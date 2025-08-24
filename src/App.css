@@ -409,18 +409,19 @@
           overflow: hidden;
         }
 
-        /* Animate pulse for loading indicators */
+        /* Optimized pulse for loading indicators */
         @keyframes pulse {
           0%, 100% {
             opacity: 1;
           }
           50% {
-            opacity: .5;
+            opacity: 0.6;
           }
         }
 
         .animate-pulse {
-          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          animation: pulse 1.5s ease-in-out infinite;
+          will-change: opacity;
         }
 
         /* Enhanced table styles for structured data tables */
