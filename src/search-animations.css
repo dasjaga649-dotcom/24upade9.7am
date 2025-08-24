@@ -26,43 +26,55 @@
   position: relative;
 }
 
-/* Optimized title animation */
+/* Smooth coordinated title animation */
 .welcome-title {
-  transition: none;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .client-page.transitioning .welcome-title {
-  animation: titleFadeOut 0.4s ease-out forwards;
+  animation: titleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-@keyframes titleFadeOut {
+@keyframes titleSmoothFadeOut {
   0% {
     opacity: 1;
     transform: translateZ(0) translateY(0) scale(1);
   }
+  70% {
+    opacity: 0.3;
+    transform: translateZ(0) translateY(-20px) scale(0.97);
+  }
   100% {
     opacity: 0;
-    transform: translateZ(0) translateY(-30px) scale(0.95);
+    transform: translateZ(0) translateY(-40px) scale(0.94);
   }
 }
 
-/* Optimized subtitle animation */
+/* Smooth coordinated subtitle animation */
 .welcome-subtitle {
-  transition: none;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .client-page.transitioning .welcome-subtitle {
-  animation: subtitleFadeOut 0.4s ease-out 0.05s forwards;
+  animation: subtitleSmoothFadeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
 }
 
-@keyframes subtitleFadeOut {
+@keyframes subtitleSmoothFadeOut {
   0% {
     opacity: 1;
     transform: translateZ(0) translateY(0) scale(1);
   }
+  70% {
+    opacity: 0.3;
+    transform: translateZ(0) translateY(-15px) scale(0.98);
+  }
   100% {
     opacity: 0;
-    transform: translateZ(0) translateY(-20px) scale(0.98);
+    transform: translateZ(0) translateY(-30px) scale(0.96);
   }
 }
 
