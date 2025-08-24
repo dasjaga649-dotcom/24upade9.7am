@@ -902,8 +902,11 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
             </p>
           </div>
 
-          {/* Search Bar */}
-          <div className={`client-search-container ${isTransitioning ? 'search-moving' : ''}`}>
+          {/* Unified Search Bar */}
+          <UnifiedSearchBar />
+
+          {/* Hidden original for now */}
+          <div className="hidden">
             <form onSubmit={handleFormSubmit} className="client-search-form">
               <div className="search-input-wrapper">
                 <input
