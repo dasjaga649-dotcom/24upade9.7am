@@ -815,6 +815,7 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setIsSearching(false);
     setIsTransitioning(false);
     setChatSearchEntering(false);
+    setSearchBarPosition('center');
   };
 
   const handleNavClick = (navItem: string) => {
