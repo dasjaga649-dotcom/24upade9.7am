@@ -163,7 +163,6 @@ function App() {
   const [showChatContent, setShowChatContent] = useState(false);
   const [chatSearchEntering, setChatSearchEntering] = useState(false);
   const [searchBarPosition, setSearchBarPosition] = useState<'center' | 'bottom'>('center');
-  const [searchBarPosition, setSearchBarPosition] = useState<'center' | 'bottom'>('center');
 
   // Auto-scroll to bottom when new messages are added
   useEffect(() => {
@@ -402,7 +401,7 @@ We maintain the highest standards through various certifications:
 - **ISO 9001:2015** - Quality management systems
 - **ISO 27001** - Information security management
 
-**��️ Cloud Certifications**
+**☁️ Cloud Certifications**
 - **AWS Certified Solutions Architect**
 - **Microsoft Azure Certified**
 - **Google Cloud Professional**
