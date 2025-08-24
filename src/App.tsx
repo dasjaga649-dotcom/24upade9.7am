@@ -583,13 +583,13 @@ Feel free to ask me anything about Hutech Solutions! You can also click on the s
     setSearchInitiated(true);
     setScrollTriggered(false);
 
-    // Wait for scatter animations to complete before showing chat content
+    // Wait for optimized animations to complete before showing chat content
     setTimeout(() => {
       setShowChatContent(true);
       setCurrentPage('chat');
       setIsSearching(true);
       setIsTransitioning(false);
-    }, 900); // Reduced duration: search bar (600ms + 200ms delay) + buffer for faster animations
+    }, 500); // Much faster duration matching optimized animations
 
     const userMessage: Message = {
       id: Date.now(),
